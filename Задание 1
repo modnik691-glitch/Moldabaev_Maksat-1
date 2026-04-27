@@ -1,0 +1,77 @@
+"""
+СРО 2 — Список задач (To-Do List)
+Консольное приложение для управления списком задач.
+"""
+
+tasks = []  # Главный список задач
+
+
+def show_tasks():
+    """Вывод всех задач."""
+    print("\n📋 Ваши задачи:")
+    if not tasks:
+        print("  (список пуст)")
+    else:
+        for i, task in enumerate(tasks, start=1):
+            print(f"  {i}. {task}")
+    print()
+
+
+def add_task():
+    """Добавление новой задачи."""
+    task = input("Введите задачу: ").strip()
+    if task:
+        tasks.append(task)
+        print(f'✅ Задача "{task}" добавлена.')
+    else:
+        print("⚠️  Задача не может быть пустой.")
+
+
+def delete_task():
+    """Удаление задачи по значению или номеру."""
+    show_tasks()
+    if not tasks:
+        return
+    choice = input("Введите номер задачи для удаления: ").strip()
+    if choice.isdigit():
+        index = int(choice) - 1
+        if 0 <= index < len(tasks):
+            removed = tasks.pop(index)
+            print(f'🗑️  Задача "{removed}" удалена.')
+        else:
+            print("⚠️  Неверный номер задачи.")
+    else:
+        print("⚠️  Введите число.")
+
+
+def main():
+    print("=" * 40)
+    print("      📝 TO-DO LIST — СРО 2")
+    print("=" * 40)
+
+    menu = {
+        "1": ("Показать все задачи", show_tasks),
+        "2": ("Добавить задачу",     add_task),
+        "3": ("Удалить задачу",      delete_task),
+        "0": ("Выход",               None),
+    }
+
+    while True:
+        print("Меню:")
+        for key, (label, _) in menu.items():
+            print(f"  {key}. {label}")
+
+        action = input("Выберите пункт: ").strip()
+
+        if action == "0":
+            print("👋 До свидания!")
+            break
+        elif action in menu:
+            _, func = menu[action]
+            func()
+        else:
+            print("⚠️  Неверный выбор, попробуйте снова.\n")
+
+
+if __name__ == "__main__":
+    main()
