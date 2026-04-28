@@ -7,7 +7,7 @@ tasks = []  # Главный список задач
 
 def show_tasks():
     """Вывод всех задач."""
-    print("\n📋 Ваши задачи:")
+    print("\n Ваши задачи:")
     if not tasks:
         print("  (список пуст)")
     else:
@@ -21,9 +21,9 @@ def add_task():
     task = input("Введите задачу: ").strip()
     if task:
         tasks.append(task)
-        print(f'✅ Задача "{task}" добавлена.')
+        print(f' Задача "{task}" добавлена.')
     else:
-        print("⚠️  Задача не может быть пустой.")
+        print("  Задача не может быть пустой.")
 
 
 def delete_task():
@@ -38,9 +38,9 @@ def delete_task():
             removed = tasks.pop(index)
             print(f'🗑️  Задача "{removed}" удалена.')
         else:
-            print("⚠️  Неверный номер задачи.")
+            print("  Неверный номер задачи.")
     else:
-        print("⚠️  Введите число.")
+        print(" Введите число.")
 
 
 def main():
@@ -63,13 +63,13 @@ def main():
         action = input("Выберите пункт: ").strip()
 
         if action == "0":
-            print("👋 До свидания!")
+            print(" До свидания!")
             break
         elif action in menu:
             _, func = menu[action]
             func()
         else:
-            print("⚠️  Неверный выбор, попробуйте снова.\n")
+            print("  Неверный выбор, попробуйте снова.\n")
 
 
 if __name__ == "__main__":
